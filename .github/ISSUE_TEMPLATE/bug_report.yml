@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in a component or screen doesn't work
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component or screen
+      placeholder: range-slider
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what should happen
+      description: A short screen recording helps a lot when it's about movement.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see it
+      description: The smallest piece of code that shows it, or the steps on anyscreen.dev.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where
+      multiple: true
+      options: [iPhone, Android, Web]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: Expo SDK 58, iOS 26, iPhone 17

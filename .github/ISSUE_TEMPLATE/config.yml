@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Docs
+    url: https://anyscreen.dev/docs
+    about: Installing, themes and the MCP server
+  - name: Questions about Pro
+    url: https://anyscreen.dev/pricing
+    about: Prices, orders and downloads, or write to hello@anyscreen.dev

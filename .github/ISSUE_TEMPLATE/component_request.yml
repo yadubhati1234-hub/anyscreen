@@ -1,0 +1,16 @@
+name: Component request
+description: Something you need that isn't there yet
+labels: [enhancement]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What should it do?
+      description: What people do with it, and where in your app it would stand.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples you like
+      description: Links or screenshots.

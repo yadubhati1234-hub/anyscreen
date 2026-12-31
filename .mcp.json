@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "anyscreen": {
+      "type": "http",
+      "url": "https://anyscreen.dev/mcp"
+    }
+  }
+}

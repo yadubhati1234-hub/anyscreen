@@ -31,6 +31,9 @@ type Options = {
   carry?: number;
 };
 
+/** Steps from its place at which it counts as being there. */
+const THERE = 1e-6;
+
 const COAST = { ...spring(0.66, 0.9), energyThreshold: 1e-6 };
 
 /** Milliseconds without a movement after which a finger counts as standing still. */
@@ -138,6 +141,24 @@ export function useNotches(
     position.value = rubber(pulled.value, 0, count, give);
   };
 
+  /** Brings it to a step and says when it rests there, at once if it already does. */
+  const land = (to: number, config: Parameters<typeof fling>[1]) => {
+    'worklet';
+    const rest = () => {
+      'worklet';
+      byUser.value = false;
+      scheduleOnRN(rested, to);
+    };
+    if (config.velocity === 0 && Math.abs(position.value - to) < THERE) {
+      position.value = to;
+      rest();
+      return;
+    }
+    position.value = fling(to, config, (finished) => {
+      if (finished) rest();
+    });
+  };
+
   /** Lets go at `velocity`, in steps per second. Safe to call twice: the second call does nothing. */
   const release = (velocity: number) => {
     'worklet';
@@ -146,11 +167,7 @@ export function useNotches(
     // A finger that stopped before it let go isn't throwing, but browsers still report its last speed.
     const speed = performance.now() - moved.value > STILL ? 0 : velocity;
     const to = landing(position.value, speed, count, carry);
-    position.value = fling(to, { ...coastFor(carry), velocity: speed }, (finished) => {
-      if (!finished) return;
-      byUser.value = false;
-      scheduleOnRN(rested, to);
-    });
+    land(to, { ...coastFor(carry), velocity: speed });
   };
 
   /** Sends it to a step from where it is, as the person's own move. For a tap on the scale. */
@@ -159,11 +176,7 @@ export function useNotches(
     const to = clamp(Math.round(step), 0, count);
     byUser.value = true;
     settled.value = true;
-    position.value = fling(to, { ...COAST, velocity: 0 }, (finished) => {
-      if (!finished) return;
-      byUser.value = false;
-      scheduleOnRN(rested, to);
-    });
+    land(to, { ...COAST, velocity: 0 });
   };
 
   const nudge = (event: AccessibilityActionEvent) => {

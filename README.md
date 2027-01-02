@@ -5,6 +5,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
   <a href="https://github.com/yadubhati1234-hub/anyscreen/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/yadubhati1234-hub/anyscreen/ci.yml?branch=main&label=CI&style=flat-square"></a>
+  <a href="https://www.npmjs.com/package/anyscreen"><img alt="npm" src="https://img.shields.io/npm/v/anyscreen?color=111111&label=npm&style=flat-square"></a>
   <img alt="Expo SDK 58" src="https://img.shields.io/badge/Expo%20SDK-58-111111?style=flat-square">
   <a href="#components"><img alt="90 components" src="https://img.shields.io/badge/components-90-111111?style=flat-square"></a>
   <a href="#screens"><img alt="5 screens" src="https://img.shields.io/badge/screens-5-111111?style=flat-square"></a>
@@ -81,7 +82,15 @@ Every component runs in your browser at [anyscreen.dev](https://anyscreen.dev/co
 
 ## Install
 
-You need Expo SDK 58 or newer.
+You need Expo SDK 58 or newer. Run this in your app's folder:
+
+```sh
+npx anyscreen add stepper
+```
+
+It copies the source into `src/anyscreen` and installs the packages it needs. `npx anyscreen list` shows every component. The command is [on npm](https://www.npmjs.com/package/anyscreen).
+
+### By hand
 
 Install the packages that the components build on:
 
